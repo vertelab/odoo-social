@@ -256,6 +256,8 @@ class TestBrandReport(TransactionCase):
             'name': login,
             'login': login,
             'groups_id': [(6, 0, (groups | self.env.ref('base.group_user')).ids)],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     # ------------------------------------------------------------------
@@ -288,6 +290,8 @@ class TestBrandReport(TransactionCase):
                 self.env.ref(
                     'social_marketing_agency.group_social_customer_approver').id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         with self.assertRaises(AccessError):
             self._wizard(self.brand_b, user=user)._report_data()

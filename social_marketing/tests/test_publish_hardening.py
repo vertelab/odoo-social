@@ -276,6 +276,8 @@ class TestPublishRetract(PublishHardeningCommon):
             'groups_id': [(6, 0, [
                 cls.env.ref('social_marketing.group_social_marketing_manager').id,
             ])],
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
 
     def _publish(self):

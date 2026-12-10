@@ -31,6 +31,8 @@ class ApprovalFixtures:
             'partner_id': self.contact.id,
             'login': 'carol@example.com',
             'groups_id': [(6, 0, [portal.id, approver.id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def _create_policy(self, with_customer_step=True):

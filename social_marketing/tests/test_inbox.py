@@ -114,6 +114,8 @@ class TestInboxTransitions(InboxCommon):
             'login': 'inbox_handler_test',
             'groups_id': [(4, self.env.ref(
                 'social_marketing.group_social_marketing_user').id)],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def test_assign_to_current_user(self):

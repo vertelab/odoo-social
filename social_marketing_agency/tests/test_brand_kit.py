@@ -126,6 +126,8 @@ class TestBrandKit(TransactionCase):
             'login': 'agency.a@example.com',
             'groups_id': [(6, 0, [agency_group.id])],
             'brand_ids': [(6, 0, [self.brand_a.id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         for model in ('social.brand.color', 'social.brand.font',
                       'social.brand.logo', 'social.brand.asset'):
@@ -154,6 +156,8 @@ class TestBrandKit(TransactionCase):
                 self.env.ref(
                     'social_marketing_agency.group_social_customer_approver').id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         colors = self.env['social.brand.color'].with_user(user_a).search([])
         self.assertEqual(

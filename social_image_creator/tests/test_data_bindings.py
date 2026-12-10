@@ -217,6 +217,8 @@ class TestDataBindingAccess(TransactionCase):
             'login': 'binding_user_test',
             'groups_id': [(4, self.env.ref(
                 'social_marketing.group_social_marketing_user').id)],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         with self.assertRaises(AccessError):
             self.env['social.data.binding'].with_user(user).create(
@@ -228,6 +230,8 @@ class TestDataBindingAccess(TransactionCase):
             'login': 'binding_manager_test',
             'groups_id': [(4, self.env.ref(
                 'social_marketing.group_social_marketing_manager').id)],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         binding = self.env['social.data.binding'].with_user(user).create(
             self._vals())

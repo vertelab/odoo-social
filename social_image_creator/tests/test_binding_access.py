@@ -60,6 +60,8 @@ class TestBindingAccess(TransactionCase):
                 cls.env.ref('social_marketing.group_social_marketing_user').id,
                 cls.canary_group.id,
             ])],
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
 
     def _scene_json(self):
@@ -152,6 +154,8 @@ class TestBindingAccess(TransactionCase):
                 self.env.ref('social_marketing.group_social_marketing_user').id,
                 hop_group.id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         scene_root_only = ('{"objects": [{"type": "textbox", '
                            '"text": "{{name}}"}]}')
@@ -252,6 +256,8 @@ class TestPublishHookAccess(TransactionCase):
                 self.env.ref('social_marketing.group_social_marketing_user').id,
                 canary_group.id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         post = self.env['social_marketing.post'].create({
             'message': 'Publish access post',

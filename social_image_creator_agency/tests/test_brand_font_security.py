@@ -72,6 +72,8 @@ class TestFontSignature(TransactionCase):
             'name': 'Font Plain User',
             'login': 'font_plain_user',
             'groups_id': [(6, 0, [self.env.ref('base.group_user').id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         with self.assertRaises(AccessError):
             self.env['social.brand.font'].with_user(plain_user).search(

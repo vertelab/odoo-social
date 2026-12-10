@@ -49,6 +49,8 @@ class TestPortalAccess(TransactionCase):
             'partner_id': contact.id,
             'login': contact.email,
             'groups_id': [(6, 0, [portal.id, group.id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def test_customer_sees_only_own_brands(self):
@@ -143,6 +145,8 @@ class TestInviteBrandScope(TransactionCase):
             'groups_id': [(4, self.env.ref(
                 'social_marketing_agency.group_social_agency_brand_user').id)],
             'brand_ids': [(6, 0, [self.brand_a.id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def test_agency_user_cannot_create_invite_for_other_brand(self):
@@ -192,6 +196,8 @@ class TestBrandRecordRule(TransactionCase):
             'groups_id': [(4, self.env.ref(
                 'social_marketing_agency.group_social_agency_brand_user').id)],
             'brand_ids': [(6, 0, [self.brand_a.id])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def _as_agency(self):
@@ -226,6 +232,8 @@ class TestBrandRecordRule(TransactionCase):
                 (4, self.env.ref(
                     'social_marketing_agency.group_social_agency_brand_user').id),
             ],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         found = self.env['social.brand'].with_user(manager).search([])
         self.assertIn(self.brand_a, found)

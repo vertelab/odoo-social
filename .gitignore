@@ -106,3 +106,4 @@ node_modules/
 .claude/
 .kimi-code/
 .pi/
+graphify-out/

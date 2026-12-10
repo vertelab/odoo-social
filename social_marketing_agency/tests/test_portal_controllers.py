@@ -62,6 +62,8 @@ class TestSocialPostPortal(HttpCase):
             'login': login,
             'password': login,
             'groups_id': [(6, 0, groups)],
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
 
     @classmethod

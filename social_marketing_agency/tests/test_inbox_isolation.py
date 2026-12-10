@@ -66,6 +66,8 @@ class InboxIsolationCommon(TransactionCase):
             'login': login,
             'groups_id': [(6, 0, groups)],
             'brand_ids': [(6, 0, [b.id for b in brands])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
 
@@ -167,6 +169,8 @@ class TestInboxSocialUserIsolation(InboxIsolationCommon):
                 self.env.ref(
                     'social_marketing_agency.group_social_agency_brand_user').id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         found = self.env['social_marketing.stream.post'].with_user(manager).search([])
         self.assertIn(self.item_a, found)
@@ -189,6 +193,8 @@ class TestInboxCustomerIsolation(InboxIsolationCommon):
                 self.env.ref(
                     'social_marketing_agency.group_social_customer_approver').id,
             ])],
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
 
     def _as_customer(self):
